@@ -1,0 +1,413 @@
+/* 
+   Pizza Muscat (بيتزا مسقط) - Vibrant Artisanal Design System
+   Aesthetics: Rich, Alive, Delicious, Warm
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,900;1,900&family=Outfit:wght@300;400;600;800;900&family=Tajawal:wght@400;700;900&display=swap');
+
+:root {
+  --primary: #dc2626; /* Vibrant Tomato Red */
+  --secondary: #f59e0b; /* Honey Amber */
+  --accent: #ea580c; /* Orange Ember */
+  --dark: #121212; /* Rich Black */
+  --dark-soft: #1e1e1e;
+  --light: #fffbeb; /* Warm Cream */
+  --success: #10b981;
+  --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Springy */
+  --shadow-warm: 0 10px 30px rgba(220, 38, 38, 0.15);
+  --shadow-glow: 0 0 20px rgba(245, 158, 11, 0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', 'Tajawal', sans-serif;
+  background-color: var(--dark);
+  color: var(--light);
+  line-height: 1.6;
+  overflow-x: hidden;
+  direction: rtl;
+  background-image: radial-gradient(circle at top right, #1e1b1b, #121212);
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+}
+
+/* Floating Elements */
+.floating-decor {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 10px 10px rgba(0,0,0,0.5));
+  opacity: 0.6;
+  transition: transform 0.1s linear;
+}
+
+/* Announcement Bar */
+.promo-bar {
+  background: var(--primary);
+  color: white;
+  text-align: center;
+  padding: 0.5rem;
+  font-weight: 900;
+  font-size: 0.9rem;
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+/* Navigation */
+nav {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  padding: 1.5rem 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  transition: var(--transition);
+}
+
+nav.scrolled {
+  background: rgba(18, 18, 18, 0.9);
+  backdrop-filter: blur(20px);
+  padding: 1rem 8%;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.logo {
+  font-size: 2rem;
+  color: var(--light);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo span { color: var(--secondary); }
+
+.cart-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 99px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  box-shadow: var(--shadow-warm);
+  transition: var(--transition);
+}
+
+.cart-btn:hover {
+  transform: scale(1.05) rotate(-2deg);
+  background: var(--secondary);
+}
+
+/* Hero Section */
+.hero {
+  height: 95vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 10%;
+  background: linear-gradient(rgba(18,18,18,0.7), rgba(18,18,18,0.5)), url('vibrant_pizza_hero.png');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content h1 {
+  font-size: clamp(3rem, 12vw, 7rem);
+  text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  margin-bottom: 2rem;
+  line-height: 0.9;
+}
+
+.hero h1 span {
+  display: block;
+  font-size: 0.4em;
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5em;
+  margin-top: 10px;
+}
+
+.pulse-primary {
+  display: inline-block;
+  background: var(--primary);
+  padding: 1rem 3rem;
+  color: white;
+  text-decoration: none;
+  font-weight: 900;
+  border-radius: 12px;
+  font-size: 1.25rem;
+  animation: pulse-red 2s infinite;
+  transition: var(--transition);
+}
+
+@keyframes pulse-red {
+  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(220, 38, 38, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+
+/* Sections */
+.section { padding: 6rem 8%; position: relative; }
+
+.section-title {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-title h2 {
+  font-size: 3.5rem;
+  color: var(--secondary);
+}
+
+/* Menu Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2.5rem;
+}
+
+.pizza-card {
+  background: var(--dark-soft);
+  border-radius: 30px;
+  overflow: hidden;
+  transition: var(--transition);
+  border: 1px solid rgba(255,255,255,0.05);
+  position: relative;
+}
+
+.pizza-card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5), var(--shadow-glow);
+  border-color: var(--secondary);
+}
+
+.pizza-img {
+  height: 280px;
+  width: 100%;
+  object-fit: cover;
+  transition: 0.6s ease;
+}
+
+.pizza-card:hover .pizza-img { transform: scale(1.1); }
+
+.pizza-info {
+  padding: 2rem;
+  background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.5));
+}
+
+.pizza-info h3 { font-size: 1.75rem; color: var(--light); margin-bottom: 0.5rem; }
+.pizza-info p { color: var(--gray); font-size: 0.95rem; margin-bottom: 2rem; min-height: 4em; }
+
+/* Cart Item Controls */
+.qty-btn {
+  background: var(--dark);
+  border: 1px solid var(--primary);
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.qty-btn:hover { background: var(--primary); }
+
+.cart-size-select {
+  background: transparent;
+  color: var(--secondary);
+  border: 1px solid rgba(255,255,255,0.1);
+  font-size: 0.75rem;
+  padding: 2px 5px;
+  border-radius: 4px;
+  outline: none;
+}
+
+/* Trust Badges */
+.trust-badges {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  opacity: 0.7;
+}
+
+/* Progress Bar in Cart */
+.progress-container {
+  background: rgba(255,255,255,0.05);
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 1rem 0;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--secondary);
+  width: 0%;
+  transition: width 0.5s ease;
+}
+
+.progress-text {
+  font-size: 0.8rem;
+  color: var(--secondary);
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.delivery-badge {
+    background: var(--success);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 0.7rem;
+    margin-right: 10px;
+}
+
+/* Modal Styling */
+#login-modal input {
+  color: white !important;
+  background: var(--dark) !important;
+  border: 1px solid var(--primary) !important;
+  padding: 1rem !important;
+  border-radius: 12px !important;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+#login-modal input::placeholder {
+  color: rgba(255,255,255,0.4) !important;
+}
+
+#login-modal label {
+  color: var(--secondary) !important;
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+
+/* Toast Notification */
+.toast-vibrant {
+  background: var(--success);
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 15px;
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  z-index: 5000;
+  font-weight: 800;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  transition: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.toast-vibrant.active { transform: translateX(-50%) translateY(0); }
+
+/* Live Order Tracker */
+#order-ticker {
+    position: fixed;
+    top: 5rem;
+    right: 2rem;
+    background: rgba(220, 38, 38, 0.9);
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--shadow-warm);
+    animation: slideInRight 0.5s ease backwards;
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* Category Buttons */
+.btn-cat {
+    background: transparent;
+    color: var(--light);
+    border: 2px solid var(--primary);
+    padding: 0.8rem 2rem;
+    border-radius: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-cat.active, .btn-cat:hover {
+    background: var(--primary);
+    box-shadow: var(--shadow-warm);
+}
+
+/* Responsive */
+/* Payment Selection Styles */
+.payment-options {
+    display: grid;
+    gap: 1rem;
+}
+
+.payment-card {
+    background: var(--dark);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 1.25rem;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.payment-card i {
+    color: var(--secondary);
+}
+
+.payment-card span {
+    font-weight: 700;
+}
+
+.payment-card:hover {
+    border-color: var(--secondary);
+    background: rgba(245, 158, 11, 0.05);
+}
+
+.payment-card.selected {
+    border-color: var(--secondary);
+    background: var(--secondary);
+    color: white;
+}
+
+.payment-card.selected i {
+    color: white;
+}
+
+@media (max-width: 768px) {
+  .hero-content h1 { font-size: 4rem; }
+  .grid { grid-template-columns: 1fr; }
+}
+
